@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行銷小測驗｜咖啡店篇</title>
+<script>
+function gtag(){dataLayer.push(arguments)}
+window.dataLayer=[];
+if(location.hostname==='lucygithubio.github.io'){
+ const tag=document.createElement('script');
+ tag.src='https://www.googletagmanager.com/gtag/js?id=G-8GR9PLPZS4';
+ document.head.append(tag);
+ gtag('js',new Date());
+ gtag('config','G-8GR9PLPZS4',{cookie_prefix:'coffeequiz',allow_google_signals:false,allow_ad_personalization_signals:false});
+}
+</script>
+<style>
+*{box-sizing:border-box}body{background:#fff8e8;color:#33231e;font:17px/1.7 system-ui,sans-serif;margin:auto;width:min(1100px,90%)}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:12px;flex-wrap:wrap}header{border-bottom:2px solid;font-weight:800}a{color:inherit;font-size:15px}
+main{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:76vh;padding:4vh 0}svg{width:100%;display:block}
+section{padding:5% 0 5% 10%}small{font:bold 14px monospace;color:#ad4020;letter-spacing:2px}h1{font-size:clamp(38px,5vw,68px);line-height:1.2;margin:18px 0;letter-spacing:-.04em}h2{line-height:1.4;font-size:28px}em{color:#b83f1c;font-style:normal}
+button{cursor:pointer;font:inherit;font-weight:bold;padding:13px 26px;border-radius:32px;border:2px solid #33231e;background:#33231e;color:white;margin-top:10px}button:hover,button:focus-visible{background:#b93f1b;color:white}button.answer{display:block;text-align:left;width:100%;background:transparent;color:inherit;border-radius:12px}button.answer:hover{background:#ffe3ad}footer{border-top:1px solid;font-size:13px}section:focus{outline:none}
+@media(max-width:720px){main{display:block;padding:15px 0;min-height:0}svg{max-width:250px;margin:auto}section{padding:12px 0 22px}header{padding:14px 0}h1{margin:10px 0}h2{font-size:22px}}
+</style>
+<header><div>✳　行銷小測驗</div><a href="https://lucygithubio.github.io/nodejs-nuu/#courses">探索行銷課程 ↗</a></header>
+<main>
+<svg viewBox="0 0 460 450" aria-label="橘色拱門裡的笑臉咖啡杯" role="img">
+<path fill="#ff8555" d="M24 425V230a206 206 0 0 1 412 0v195Z"/>
+<path fill="#ffca64" d="M24 330h412v95H24z"/>
+<ellipse cx="235" cy="354" rx="164" ry="31" fill="#42251b"/>
+<g stroke="#39251b" stroke-width="6" stroke-linecap="round" fill="#fff5d8">
+<ellipse cx="221" cy="340" rx="158" ry="30"/>
+<circle cx="337" cy="244" r="50"/><circle cx="337" cy="244" r="28" fill="#ff8555"/>
+<path d="M101 182Q110 346 222 346T343 182Z"/>
+<ellipse cx="222" cy="182" rx="121" ry="32"/>
+<ellipse cx="222" cy="189" rx="100" ry="20" fill="#683922"/>
+<path d="M197 271q23 36 46 0" fill="none"/>
+<path d="M194 114q-15-12 0-26t0-26m45 64q-14-13 0-26t0-26" fill="none" stroke="#fff5d8" stroke-width="10"/>
+</g>
+<g fill="#39251b"><ellipse cx="180" cy="253" rx="7" ry="13"/><ellipse cx="260" cy="253" rx="7" ry="13"/></g>
+<path fill="#fff2bf" d="M95 97q0 34 28 34-28 0-28 34 0-34-28-34 28 0 28-34M334 78q0 38 33 38-33 0-33 38 0-38-33-38 33 0 33-38M195 185q4-12 27-3 23-9 27 3 0 7-27 14-27-7-27-14"/>
+</svg>
+<section tabindex="-1" aria-live="polite"><small>COFFEE QUIZ　/　01</small>
+<h1>今天，換你當<br><em>咖啡店長！</em></h1>
+<p>校園旁的小店剛開張，怎麼讓路過的同學變成熟客？用 3 道情境題，試試你的行銷直覺。</p>
+<button onclick="start()">開始測驗　→</button></section></main>
+<footer>咖啡店篇　／　約 1 分鐘<span>本站使用 Google Analytics 統計瀏覽與測驗互動。</span></footer>
+<script>
+const qs=[
+['早八前只剩五分鐘，哪句招牌文案最吸引趕課的同學？',['精選咖啡豆，細細品味','手機先點，到店就拿','週末下午茶雙人優惠'],1,'趕課的人在意等候時間。「到店就拿」直接回答了他們最擔心的問題。'],
+['想知道哪張海報帶來最多訂單，該怎麼做？',['每張海報用不同優惠碼，統計兌換訂單','比較海報的印刷數量','加總整週的咖啡銷量'],0,'每張海報使用不同代碼，折扣保持一致，就能比較各自帶來的兌換訂單。'],
+['集點卡推出一個月，哪個數字最能看出新客是否回來？',['社群貼文按讚數','發出的集點卡張數','首購後 30 天內再消費的顧客比例'],2,'回購率能反映顧客是否再次消費。比較不同月份前，記得給每批新客完整的 30 天。']];
+const box=document.querySelector('section');
+let i,score;
+function render(html){box.innerHTML=html;box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'})}
+function start(){i=score=0;gtag('event','quiz_start');ask()}
+function ask(){let [q,a]=qs[i];render('<small>QUESTION　0'+(i+1)+' / 03</small><h2>'+q+'</h2>'+a.map((v,j)=>'<button class="answer" onclick="answer('+j+')">'+ 'ABC'[j]+'　'+v+'</button>').join(''))}
+function answer(j){let [,a,k,why]=qs[i],ok=j===k;score+=Number(ok);i++;
+if(i===3)gtag('event','quiz_complete',{score});
+render('<small>'+(ok?'答對了！':'再想一下，正解是 '+ 'ABC'[k])+'</small><h2>'+a[k]+'</h2><p>'+why+'</p>'+(i===3?'<strong>本次答對 '+score+' / 3 題</strong><br><button onclick="start()">再玩一次 ↻</button>':'<button onclick="ask()">下一題 →</button>'))}
+</script></html>
